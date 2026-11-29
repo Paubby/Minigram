@@ -1,0 +1,6 @@
+node_modules
+minigram.*
+uploads
+server.log
+.git
+docker-compose.yaml

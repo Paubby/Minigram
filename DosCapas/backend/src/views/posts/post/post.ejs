@@ -1,0 +1,70 @@
+    <li>
+                <p><strong>Usuario:</strong> <%= post.username %></p>
+                <img src="/uploads/<%= post.image_filename %>" alt="Imagen del post" width="200">            
+                <p><strong>Descripcion:</strong> <%= post.caption %></p>
+                    <% if (post.username === locals.username) { %>
+                <a href="/post/delete-post/<%= post.id %>">Eliminar Post</a>
+                    <% } %>
+                <form action="/like/switch-like/<%= post.id %>" method="POST">
+                    <button id="botoLike" type="submit">Like</button>
+                </form>
+                <p id="like-count-<%= post.id %>">Likes: 0</p>
+
+                <strong>Comentarios:</strong>
+                <form action="/comment/createPost/<%= post.id %>" method="POST">
+                    <label for="content-<%= post.id %>">Escribe un comentario:</label> <br>
+                    <textarea id="content-<%= post.id %>" name="content" required></textarea><br>
+
+                    <button type="submit">Comentar</button>
+                </form>
+
+                <div id="comments-<%= post.id %>"></div>
+                <script>
+                    fetch('/like/count/<%= post.id %>', { headers: { Accept: 'application/json' } })
+                        .then(res => res.json())
+                        .then(data => {
+                            document.getElementById('like-count-<%= post.id %>').textContent = data.count;
+                        });
+
+                        async function fetchDoILike() {
+                            const response = await fetch('/like/doILike/<%= post.id %>', { headers: { Accept: 'application/json' } });
+                            const data = await response.json();
+                            if (data.liked) {
+                                document.querySelector('form[action="/like/switch-like/<%= post.id %>"] button').textContent = 'Unlike';
+                            }
+                        }
+
+                            fetch('/comment/list/<%= post.id %>', { headers: { Accept: 'application/json' } })
+                            .then(res => res.json())
+                            .then(data => {
+                                const commentsList = document.createElement('ul');
+                                data.comments.forEach(comment => {
+                                    const commentItem = document.createElement('li');
+                                    const autor = document.createElement('strong');
+                                    autor.textContent = comment.username;
+
+                                    commentItem.appendChild(autor);
+                                    commentItem.appendChild(document.createTextNode(': ' + comment.content));
+
+                                    if (comment.isOwner) {
+                                        const deleteForm = document.createElement('form');
+                                        deleteForm.action = `/comment/delete/${comment.id}`;
+                                        deleteForm.method = 'GET';
+
+                                        const deleteButton = document.createElement('button');
+                                        deleteButton.textContent = 'Eliminar comentario';
+
+                                        deleteForm.appendChild(deleteButton);
+                                        commentItem.appendChild(deleteForm);
+                                    }
+
+                                    commentsList.appendChild(commentItem);
+                                });
+                                document.getElementById('comments-<%= post.id %>').appendChild(commentsList);});
+
+                        fetchDoILike();
+                        
+                </script>
+                <p>--------------------</p>     
+    </li>
+</main>

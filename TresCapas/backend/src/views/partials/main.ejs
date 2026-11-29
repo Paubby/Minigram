@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Bienvenido a Minigram</h1>
+        <a href="/auth/register">Register</a>
+        <a href="/auth/login">Login</a>
+        <a href="/post/feed">Ver Feed</a>
+        <a href="/protected">Protected</a>
+        <a href="/auth/logout">Logout</a>
+        <a href="/post/create-post">Crear Post</a>
+
+        <% if (locals.username) { %>
+            <p>Bienvenido, <%= locals.username %>!</p>
+        <% } else { %>
+            <p>No has iniciado sesión.</p>
+        <% } %>
+    </header>
+
+    <main>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Minigram. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

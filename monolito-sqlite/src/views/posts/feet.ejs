@@ -1,0 +1,16 @@
+<%- include('../partials/main') %>
+<main>
+    <h1>Feet</h1>
+
+    <ul>
+        <% posts.forEach(post => { %>
+            <%- include('post/post', { post: post }) %>
+        <% }) %>
+    </ul>
+
+
+
+</main>
+</body>
+</html>
+

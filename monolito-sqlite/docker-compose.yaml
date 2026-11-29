@@ -1,0 +1,17 @@
+services :
+  monolito:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: monolito:1        # build + image: compila y etiqueta, no intenta bajarlo de Docker Hub
+    container_name: monolito
+    ports:
+      - "3000:3000"
+
+  monolito2:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: monolito2
+    ports:
+      - "3001:3000"

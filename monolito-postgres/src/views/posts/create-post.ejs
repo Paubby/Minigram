@@ -1,0 +1,13 @@
+<%- include('../partials/main') %>
+<main>
+    <h1>Crear Post</h1>
+    <form action="/post/create-post" method="POST" enctype="multipart/form-data">
+        <label for="caption">Descripcion:</label> <br>
+        <textarea id="caption" name="caption" required></textarea><br><br>
+
+        <label for="image">Imagen:</label>
+        <input type="file" id="image" name="image" required><br><br>
+        
+        <button type="submit">Crear Post</button>
+    </form>
+</main>
