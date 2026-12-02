@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+
+.example-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+/* --- Cabecera --- */
+mat-card-header {
+  padding: 16px 16px 0;
+}
+
+.example-header-image {
+  background-image: linear-gradient(135deg, #00acc1 0%, #006064 100%);
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+mat-card-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+mat-card-subtitle {
+  color: var(--text-muted);
+}
+
+/* --- Imagen del post --- */
+.example-card img[mat-card-image] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0;
+}
+
+/* --- Texto --- */
+mat-card-content {
+  padding-top: 12px;
+}
+
+mat-card-content p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* --- Botones de "me gusta" --- */
+mat-card-actions {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 8px;
+  border-top: 1px solid var(--surface-2);
+}
+
+mat-card-actions button[mat-button] {
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  padding-inline: 12px;
+}
+
+mat-card-actions button[mat-button]:hover {
+  background-color: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+/* Rosa cuando el like está dado — gana al hover y a Material */
+mat-card-actions button.like-button[aria-pressed='true'],
+mat-card-actions button.like-button[aria-pressed='true']:hover {
+  color: #c2185b;
+}
+
+.like-count {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Borrar (solo el dueño) --- */
+.delete-button {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.delete-button:hover {
+  color: var(--danger);
+  background-color: rgba(198, 40, 40, 0.08);
+}

@@ -1,0 +1,20 @@
+<div class="login-card">
+  <h1 class="login-title">Crear post</h1>
+  <p class="login-subtitle">Comparte una foto con tu comunidad</p>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Pie de foto</mat-label>
+    <input matInput placeholder="¿Qué quieres contar?" (input)="updateCaption($event)" />
+  </mat-form-field>
+
+  <input class="file-input" type="file" accept="image/*"
+    aria-label="Elige la imagen del post" (change)="onFileChange($event)" />
+
+  @if (error()) {
+  <p class="form-msg form-msg--error" role="alert">{{ error() }}</p>
+  }
+
+  <button mat-flat-button color="primary" class="login-button" type="button" (click)="onSubmit()">
+    Publicar
+  </button>
+</div>
